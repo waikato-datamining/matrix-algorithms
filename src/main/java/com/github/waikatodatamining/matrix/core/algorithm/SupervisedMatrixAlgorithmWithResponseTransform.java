@@ -15,7 +15,7 @@
 
 /*
  * SupervisedMatrixAlgorithmWithResponseTransform.java
- * Copyright (C) 2019 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.core.algorithm;
@@ -39,7 +39,7 @@ public abstract class SupervisedMatrixAlgorithmWithResponseTransform
    * @param y   The target matrix to configure on and apply the algorithm to.
    * @return    The matrix resulting from the transformation.
    */
-  public final Matrix configureAndTransformResponse(Matrix X, Matrix y) {
+  public final Matrix configureAndTransformResponse(Matrix X, Matrix y) throws Exception {
     if (!isConfigured())
       configure(X, y);
 
@@ -53,7 +53,7 @@ public abstract class SupervisedMatrixAlgorithmWithResponseTransform
    * @param y   The target matrix to apply the algorithm to.
    * @return    The matrix resulting from the transformation.
    */
-  public final Matrix transformResponse(Matrix y) {
+  public final Matrix transformResponse(Matrix y) throws Exception {
     // Ensure the algorithm is configured
     ensureConfigured();
 
@@ -67,6 +67,6 @@ public abstract class SupervisedMatrixAlgorithmWithResponseTransform
    * @param y   The target matrix to apply the algorithm to.
    * @return    The matrix resulting from the transformation.
    */
-  protected abstract Matrix doTransformResponse(Matrix y);
+  protected abstract Matrix doTransformResponse(Matrix y) throws Exception;
 
 }

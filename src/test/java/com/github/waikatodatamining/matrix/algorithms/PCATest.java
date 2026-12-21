@@ -3,6 +3,7 @@ package com.github.waikatodatamining.matrix.algorithms;
 import com.github.waikatodatamining.matrix.core.matrix.Matrix;
 import com.github.waikatodatamining.matrix.test.misc.Tags;
 import com.github.waikatodatamining.matrix.test.misc.TestRegression;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test the PCA class.
@@ -30,9 +31,17 @@ public class PCATest extends MatrixAlgorithmTest<PCA> {
     Matrix X = inputData[0];
 
     // Get matrices
-    Matrix transformed = subject.transform(X);
-    Matrix loadings = subject.getLoadings();
-    Matrix scores = subject.getScores();
+    Matrix transformed = null;
+    Matrix loadings = null;
+    Matrix scores = null;
+    try {
+      transformed = subject.transform(X);
+      loadings = subject.getLoadings();
+      scores = subject.getScores();
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
 
     // Add regressions
     addRegression(Tags.TRANSFORM, transformed);

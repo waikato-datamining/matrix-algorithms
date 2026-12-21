@@ -15,7 +15,7 @@
 
 /*
  * PCA.java
- * Copyright (C) 2018 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2018-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms;
@@ -191,7 +191,7 @@ public class PCA
    *
    * @param instances the data to process
    */
-  protected void doConfigure(Matrix instances) {
+  protected void doConfigure(Matrix instances) throws Exception {
     int 			i;
     int 			j;
     double[][] 			v;
@@ -204,6 +204,7 @@ public class PCA
     // delete any attributes with only one distinct value or are all missing
     m_KeepCols = new TIntArrayList();
     for (j = 0; j < m_Train.numColumns(); j++) {
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
       distinct = new TDoubleHashSet();
       for (i = 0; i < m_Train.numRows(); i++) {
         distinct.add(m_Train.get(i, j));
@@ -234,8 +235,10 @@ public class PCA
       for (j = 0; j < v[0].length; j++)
         v[i][j] = V.get(i, j);
     }
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
     m_Eigenvectors = v.clone();
     m_Eigenvalues = corr.getEigenvalues().toRawCopy1D();
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     // any eigenvalues less than 0 are not worth anything --- change to 0
     for (i = 0; i < m_Eigenvalues.length; i++) {
@@ -244,6 +247,7 @@ public class PCA
     }
     m_SortedEigens = Utils.sort(m_Eigenvalues);
     m_SumOfEigenValues = Utils.sum(m_Eigenvalues);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     m_Train = null;
   }
@@ -254,7 +258,7 @@ public class PCA
    * @param data	the original data to transform
    * @return 		the transformed data
    */
-  protected Matrix doTransform(Matrix data) {
+  protected Matrix doTransform(Matrix data) throws Exception {
     Matrix 	result;
     double[] 	newVals;
     double[][]	values;
@@ -285,6 +289,8 @@ public class PCA
     for (n = 0; n < data.numRows(); n++) {
       if (m_Stopped)
 	throw new StoppedException();
+
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       newVals = new double[numCols];
 

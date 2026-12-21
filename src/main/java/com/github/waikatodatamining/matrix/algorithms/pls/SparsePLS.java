@@ -15,15 +15,16 @@
 
 /*
  * PLS1.java
- * Copyright (C) 2018 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2018-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms.pls;
 
+import com.github.waikatodatamining.matrix.algorithms.Standardize;
 import com.github.waikatodatamining.matrix.core.StoppedException;
 import com.github.waikatodatamining.matrix.core.matrix.Matrix;
 import com.github.waikatodatamining.matrix.core.matrix.MatrixFactory;
-import com.github.waikatodatamining.matrix.algorithms.Standardize;
+
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
@@ -184,7 +185,7 @@ public class SparsePLS
    * @param predictors the input data
    * @param response   the dependent variable(s)
    */
-  protected void doPLSConfigure(Matrix predictors, Matrix response) {
+  protected void doPLSConfigure(Matrix predictors, Matrix response) throws Exception {
     Matrix X, y, wk;
     getLogger();
 
@@ -240,7 +241,7 @@ public class SparsePLS
    * @param k   PLS iteration
    * @return Bpls (NIPALS regression coefficients)
    */
-  private Matrix getRegressionCoefficient(Matrix X_A, Matrix y, int k) {
+  private Matrix getRegressionCoefficient(Matrix X_A, Matrix y, int k) throws Exception {
     int numComponents = Math.min(X_A.numColumns(), k + 1);
     NIPALS nipals = new NIPALS();
     nipals.setMaxIter(m_MaxIter);
@@ -390,13 +391,14 @@ public class SparsePLS
    * @return the transformed data and the predictions
    */
   @Override
-  protected Matrix doPLSTransform(Matrix predictors) {
+  protected Matrix doPLSTransform(Matrix predictors) throws Exception {
     int numComponents = getNumComponents();
     Matrix T = MatrixFactory.zeros(predictors.numRows(), numComponents);
     Matrix X = predictors.copy();
     for (int k = 0; k < numComponents; k++) {
       if (m_Stopped)
 	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       Matrix wk = m_W.getColumn(k);
       Matrix tk = X.mul(wk);
@@ -425,15 +427,17 @@ public class SparsePLS
    * @return the transformed data and the predictions
    */
   @Override
-  protected Matrix doPLSPredict(Matrix predictors) {
+  protected Matrix doPLSPredict(Matrix predictors) throws Exception {
     Matrix X = m_StandardizeX.transform(predictors);
 
     Matrix X_A = getColumnSubmatrixOf(X);
     Matrix B_A = getRowSubmatrixOf(m_Bpls);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     Matrix yMeans = MatrixFactory.fromColumn(m_StandardizeY.getMeans());
     Matrix yStd = MatrixFactory.fromColumn(m_StandardizeY.getStdDevs());
     Matrix yhat = X_A.mul(B_A).scaleByRowVector(yStd).addByVector(yMeans);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     return yhat;
   }

@@ -15,7 +15,7 @@
 
 /*
  * Downsample.java
- * Copyright (C) 2019 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms;
@@ -76,7 +76,7 @@ public class Downsample
   }
 
   @Override
-  public Matrix doTransform(Matrix predictors) {
+  public Matrix doTransform(Matrix predictors) throws Exception {
     // Make sure the start-index is valid for this matrix
     if (m_StartIndex >= predictors.numRows()) {
       throw new IndexOutOfBoundsException("Start index (" +

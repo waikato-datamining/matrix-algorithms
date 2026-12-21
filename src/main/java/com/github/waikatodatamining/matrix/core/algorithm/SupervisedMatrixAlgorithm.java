@@ -15,7 +15,7 @@
 
 /*
  * SupervisedMatrixAlgorithm.java
- * Copyright (C) 2019 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.core.algorithm;
@@ -39,10 +39,12 @@ public abstract class SupervisedMatrixAlgorithm
    * @param y   The target matrix to configure on.
    * @return    The matrix resulting from the transformation.
    */
-  public final Matrix configureAndTransform(Matrix X, Matrix y) {
+  public final Matrix configureAndTransform(Matrix X, Matrix y) throws Exception {
     // Configure on first pair of matrices seen if not done explicitly
     if (!isConfigured())
       configure(X, y);
+
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     return transform(X);
   }
@@ -53,7 +55,7 @@ public abstract class SupervisedMatrixAlgorithm
    * @param X   The feature configuration matrix.
    * @param y   The target configuration matrix.
    */
-  public final void configure(Matrix X, Matrix y) {
+  public final void configure(Matrix X, Matrix y) throws Exception {
     // Check that a configuration matrix was given
     if (X == null)
       throw new NullPointerException("Cannot configure on null feature matrix");
@@ -74,6 +76,6 @@ public abstract class SupervisedMatrixAlgorithm
    * @param X   The feature configuration matrix.
    * @param y   The target configuration matrix.
    */
-  protected abstract void doConfigure(Matrix X, Matrix y);
+  protected abstract void doConfigure(Matrix X, Matrix y) throws Exception;
 
 }

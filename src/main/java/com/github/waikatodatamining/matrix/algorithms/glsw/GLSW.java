@@ -84,7 +84,7 @@ public class GLSW
   }
 
   @Override
-  protected void doConfigure(Matrix X, Matrix y) {
+  protected void doConfigure(Matrix X, Matrix y) throws Exception {
     check(X, y);
 
     Matrix C = getCovarianceMatrix(X, y);
@@ -112,7 +112,7 @@ public class GLSW
     return D;
   }
 
-  protected Matrix getCovarianceMatrix(Matrix x1, Matrix x2) {
+  protected Matrix getCovarianceMatrix(Matrix x1, Matrix x2) throws Exception {
     // Center X1, X2
     Center c1 = new Center();
     Center c2 = new Center();

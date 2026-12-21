@@ -15,7 +15,7 @@
 
 /*
  * AbstractSingleResponsePLS.java
- * Copyright (C) 2018 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2018-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms.pls;
@@ -54,7 +54,7 @@ public abstract class AbstractMultiResponsePLS
    * @param response 	the dependent variable(s)
    */
   @Override
-  protected void doConfigure(Matrix predictors, Matrix response) {
+  protected void doConfigure(Matrix predictors, Matrix response) throws Exception {
     if (response.numColumns() < getMinColumnsResponse())
       throw new MatrixAlgorithmsException("Algorithm requires at least " +
             getMinColumnsResponse() +

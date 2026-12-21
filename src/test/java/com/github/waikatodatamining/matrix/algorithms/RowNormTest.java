@@ -36,8 +36,13 @@ public class RowNormTest extends MatrixAlgorithmTest<RowNorm> {
   public void checkZeroVariance() {
     Matrix X = m_inputData[0];
 
-    Matrix transform = m_subject.transform(X);
-
+    Matrix transform = null;
+    try {
+      transform = m_subject.transform(X);
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
 
     double actualMean = transform.mean();
     double expectedMean = 0.0;

@@ -127,7 +127,7 @@ public class NIPALS
   }
 
   @Override
-  protected void doPLSConfigure(Matrix predictors, Matrix response) {
+  protected void doPLSConfigure(Matrix predictors, Matrix response) throws Exception {
     Matrix X, Y, xkScore, ykScore, xkLoading, ykLoading, xkWeight, ykWeight;
 
     getLogger();
@@ -226,7 +226,7 @@ public class NIPALS
    * @param Y Response Matrix
    * @return NipalsLoopResult
    */
-  protected NipalsLoopResult nipalsLoop(Matrix X, Matrix Y) {
+  protected NipalsLoopResult nipalsLoop(Matrix X, Matrix Y) throws Exception {
     int iterations = 0;
 
     Matrix yScore = Y.getColumn(0); // (y scores)
@@ -244,6 +244,7 @@ public class NIPALS
     while (true) {
       if (m_Stopped)
 	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       // 1) Update X weights
       if (getWeightCalculationMode() == WeightCalculationMode.CCA){
@@ -306,7 +307,7 @@ public class NIPALS
   }
 
   @Override
-  protected Matrix doPLSPredict(Matrix predictors) {
+  protected Matrix doPLSPredict(Matrix predictors) throws Exception {
     Matrix X = m_StandardizeX.transform(predictors);
 
     Matrix yMeans = MatrixFactory.fromColumn(m_StandardizeY.getMeans());
@@ -314,14 +315,14 @@ public class NIPALS
   }
 
   @Override
-  protected Matrix doPLSTransform(Matrix predictors) {
+  protected Matrix doPLSTransform(Matrix predictors) throws Exception {
     Matrix X = m_StandardizeX.transform(predictors);
 
     // Apply rotations
     return X.mul(m_XRotations);
   }
 
-  protected Matrix doTransformResponse(Matrix response) {
+  protected Matrix doTransformResponse(Matrix response) throws Exception {
     Matrix Y = m_StandardizeY.transform(response);
 
     // Apply rotations

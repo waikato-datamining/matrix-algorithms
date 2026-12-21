@@ -15,7 +15,7 @@
 
 /*
  * ConfiguredMatrixAlgorithm.java
- * Copyright (C) 2019 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.core.algorithm;
@@ -90,7 +90,7 @@ abstract class ConfiguredMatrixAlgorithm
   }
 
   @Override
-  public Matrix transform(Matrix X) {
+  public Matrix transform(Matrix X) throws Exception {
     // Ensure the algorithm is configured
     ensureConfigured();
 
@@ -98,7 +98,7 @@ abstract class ConfiguredMatrixAlgorithm
   }
 
   @Override
-  public Matrix inverseTransform(Matrix X) {
+  public Matrix inverseTransform(Matrix X) throws Exception {
     // Ensure the algorithm is configured
     ensureConfigured();
 

@@ -18,7 +18,13 @@ public class StandardizeTest extends MatrixAlgorithmTest<Standardize> {
 
     Matrix X = m_inputData[0];
 
-    Matrix transform = m_subject.transform(X);
+    Matrix transform = null;
+    try {
+      transform = m_subject.transform(X);
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
 
     double actualMean = transform.mean();
     double expectedMean = 0.0;

@@ -30,18 +30,33 @@ public class DIPLSTest extends AbstractPLSTest<DIPLS> {
 
 
     // Initialize supervised
-    subject.configureSupervised(xSourceDomain, xTargetDomain, ySourceDomain, yTargetDomain);
-    addDefaultPlsMatrices(subject, xTargetDomain, Tags.SUPERVISED);
-    subject.reset();
+    try {
+      subject.configureSupervised(xSourceDomain, xTargetDomain, ySourceDomain, yTargetDomain);
+      addDefaultPlsMatrices(subject, xTargetDomain, Tags.SUPERVISED);
+      subject.reset();
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
 
     // Initialize unsupervised
-    subject.configureUnsupervised(xSourceDomain, xTargetDomain, ySourceDomain);
-    addDefaultPlsMatrices(subject, xTargetDomain, Tags.UNSUPERVISED);
-    subject.reset();
+    try {
+      subject.configureUnsupervised(xSourceDomain, xTargetDomain, ySourceDomain);
+      addDefaultPlsMatrices(subject, xTargetDomain, Tags.UNSUPERVISED);
+      subject.reset();
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
 
     // Initialize semisupervised
-    subject.configureSemiSupervised(xSourceDomain, xTargetDomain, xTargetDomainUnlabeled, ySourceDomain, yTargetDomain);
-    addDefaultPlsMatrices(subject, xTargetDomain, Tags.SEMISUPERVISED);
+    try {
+      subject.configureSemiSupervised(xSourceDomain, xTargetDomain, xTargetDomainUnlabeled, ySourceDomain, yTargetDomain);
+      addDefaultPlsMatrices(subject, xTargetDomain, Tags.SEMISUPERVISED);
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
   }
 
   @Override

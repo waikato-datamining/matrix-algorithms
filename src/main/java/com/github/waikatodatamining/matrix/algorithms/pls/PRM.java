@@ -303,7 +303,7 @@ public class PRM
    * @param predictors the input data
    * @param response   the dependent variable(s)
    */
-  protected void doPLSConfigure(Matrix predictors, Matrix response) {
+  protected void doPLSConfigure(Matrix predictors, Matrix response) throws Exception {
     Matrix X = predictors;
     Matrix y = response;
     Matrix U = null;
@@ -380,12 +380,12 @@ public class PRM
   }
 
   @Override
-  protected Matrix doPLSTransform(Matrix predictors) {
+  protected Matrix doPLSTransform(Matrix predictors) throws Exception{
     return predictors.mul(m_Simpls.getMatrix("W"));
   }
 
   @Override
-  protected Matrix doPLSPredict(Matrix predictors) {
+  protected Matrix doPLSPredict(Matrix predictors) throws Exception {
     return predictors.mul(m_FinalRegressionCoefficients);
   }
 

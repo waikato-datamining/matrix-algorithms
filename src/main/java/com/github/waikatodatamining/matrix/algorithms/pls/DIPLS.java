@@ -155,12 +155,12 @@ public class DIPLS
   }
 
   @Override
-  protected Matrix doPLSTransform(Matrix predictors) {
+  protected Matrix doPLSTransform(Matrix predictors) throws Exception {
     return m_Xcenter.transform(predictors).mul(m_Wdi);
   }
 
   @Override
-  protected void doPLSConfigure(Matrix predictors, Matrix response) {
+  protected void doPLSConfigure(Matrix predictors, Matrix response) throws Exception {
     Matrix X = null;
     Matrix Xs = null;
     Matrix Xt = null;
@@ -223,6 +223,7 @@ public class DIPLS
     for (int a = 0; a < getNumComponents(); a++) {
       if (m_Stopped)
 	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       // Calculate domain invariant weights
       double yNorm2Squared = y.norm2squared();
@@ -286,7 +287,7 @@ public class DIPLS
   }
 
   @Override
-  protected Matrix doPLSPredict(Matrix predictors) {
+  protected Matrix doPLSPredict(Matrix predictors) throws Exception {
 
     Matrix recentered = null;
 
@@ -320,7 +321,7 @@ public class DIPLS
    */
   public void configureUnsupervised(Matrix predictorsSourceDomain,
                                     Matrix predictorsTargetDomain,
-                                    Matrix responseSourceDomain) {
+                                    Matrix responseSourceDomain) throws Exception {
     m_ns = predictorsSourceDomain.numRows();
     m_nt = predictorsTargetDomain.numRows();
     m_modelAdaptionStrategy = ModelAdaptionStrategy.UNSUPERVISED;
@@ -341,7 +342,7 @@ public class DIPLS
   public void configureSupervised(Matrix predictorsSourceDomain,
                                   Matrix predictorsTargetDomain,
                                   Matrix responseSourceDomain,
-                                  Matrix responseTargetDomain) {
+                                  Matrix responseTargetDomain) throws Exception {
     m_ns = predictorsSourceDomain.numRows();
     m_nt = predictorsTargetDomain.numRows();
     m_modelAdaptionStrategy = ModelAdaptionStrategy.SUPERVISED;
@@ -365,7 +366,7 @@ public class DIPLS
                                       Matrix predictorsTargetDomain,
                                       Matrix predictorsTargetDomainUnlabeled,
                                       Matrix responseSourceDomain,
-                                      Matrix responseTargetDomain) {
+                                      Matrix responseTargetDomain) throws Exception {
     m_ns = predictorsSourceDomain.numRows();
     m_nt = predictorsTargetDomain.numRows();
     m_modelAdaptionStrategy = ModelAdaptionStrategy.SEMISUPERVISED;

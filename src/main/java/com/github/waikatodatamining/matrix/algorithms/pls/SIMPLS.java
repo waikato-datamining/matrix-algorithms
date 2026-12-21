@@ -15,7 +15,7 @@
 
 /*
  * SIMPLS.java
- * Copyright (C) 2018 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2018-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms.pls;
@@ -167,7 +167,7 @@ public class SIMPLS
    * @param predictors the input data
    * @param response   the dependent variable(s)
    */
-  protected void doPLSConfigure(Matrix predictors, Matrix response) {
+  protected void doPLSConfigure(Matrix predictors, Matrix response) throws Exception {
     Matrix A, A_trans;
     Matrix M;
     Matrix X_trans;
@@ -189,6 +189,7 @@ public class SIMPLS
     for (h = 0; h < getNumComponents(); h++) {
       if (m_Stopped)
 	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       // 1. qh as dominant EigenVector of Ah'*Ah
       A_trans = A.transpose();

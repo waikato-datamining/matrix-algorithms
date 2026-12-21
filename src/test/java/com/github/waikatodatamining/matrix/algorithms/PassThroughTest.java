@@ -14,7 +14,13 @@ public class PassThroughTest extends MatrixAlgorithmTest<PassThrough> {
   @Test
   public void resultUnchanged() {
     Matrix X = m_inputData[0];
-    Matrix transform = m_subject.transform(X);
+    Matrix transform = null;
+    try {
+      transform = m_subject.transform(X);
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
 
     boolean isEqual = X.sub(transform).abs().all(v -> v < 1e-7);
     Assertions.assertTrue(isEqual);

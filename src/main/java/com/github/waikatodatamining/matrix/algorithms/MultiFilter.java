@@ -15,16 +15,15 @@
 
 /*
  * MultiFilter.java
- * Copyright (C) 2019-2024 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms;
 
 import com.github.waikatodatamining.matrix.core.StoppedException;
-import com.github.waikatodatamining.matrix.core.matrix.Matrix;
 import com.github.waikatodatamining.matrix.core.algorithm.MatrixAlgorithm;
 import com.github.waikatodatamining.matrix.core.algorithm.UnsupervisedMatrixAlgorithm;
-import com.github.waikatodatamining.matrix.core.exceptions.InverseTransformException;
+import com.github.waikatodatamining.matrix.core.matrix.Matrix;
 
 import java.util.List;
 
@@ -45,7 +44,7 @@ public class MultiFilter
   }
 
   @Override
-  public Matrix doTransform(Matrix predictors) {
+  public Matrix doTransform(Matrix predictors) throws Exception {
     // The result starts as the predictors
     Matrix result = predictors;
 
@@ -53,6 +52,8 @@ public class MultiFilter
     for (MatrixAlgorithm algorithm : m_Algorithms) {
       if (m_Stopped)
 	throw new StoppedException();
+
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       if (algorithm instanceof UnsupervisedMatrixAlgorithm)
         result = ((UnsupervisedMatrixAlgorithm) algorithm).configureAndTransform(result);
@@ -64,7 +65,7 @@ public class MultiFilter
   }
 
   @Override
-  protected Matrix doInverseTransform(Matrix matrix) throws InverseTransformException {
+  protected Matrix doInverseTransform(Matrix matrix) throws Exception {
     // TODO
     return super.doInverseTransform(matrix);
   }

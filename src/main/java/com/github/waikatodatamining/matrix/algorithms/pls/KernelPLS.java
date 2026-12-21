@@ -109,7 +109,7 @@ public class KernelPLS
   }
 
   @Override
-  protected void doPLSConfigure(Matrix predictors, Matrix response) {
+  protected void doPLSConfigure(Matrix predictors, Matrix response) throws Exception {
     Matrix Y, I, t, u, q, w;
 
     getLogger();
@@ -119,6 +119,7 @@ public class KernelPLS
     m_X = m_CenterX.configureAndTransform(m_X);
     Y = response;
     Y = m_CenterY.configureAndTransform(Y);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     int numRows = m_X.numRows();
     int numClasses = Y.numColumns();
@@ -148,6 +149,7 @@ public class KernelPLS
       while (iterationChange > m_Tol && iterations < m_MaxIter) {
 	if (m_Stopped)
 	  throw new StoppedException();
+	if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
 	// 1)
 	t = m_K_deflated.mul(u).normalized();
@@ -218,7 +220,7 @@ public class KernelPLS
   }
 
   @Override
-  protected Matrix doPLSPredict(Matrix predictors) {
+  protected Matrix doPLSPredict(Matrix predictors) throws Exception {
     Matrix K_t = doPLSTransform(predictors);
     Matrix Y_hat = K_t.mul(m_B_RHS);
     Y_hat = m_CenterY.inverseTransform(Y_hat);
@@ -226,7 +228,7 @@ public class KernelPLS
   }
 
   @Override
-  protected Matrix doPLSTransform(Matrix predictors) {
+  protected Matrix doPLSTransform(Matrix predictors) throws Exception {
     Matrix predictorsCentered = m_CenterX.transform(predictors);
     Matrix K_t = m_Kernel.applyMatrix(predictorsCentered, m_X);
     K_t = centralizeTestInKernelSpace(K_t);

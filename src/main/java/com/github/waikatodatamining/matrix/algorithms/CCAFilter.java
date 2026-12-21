@@ -137,7 +137,7 @@ public class CCAFilter
   }
 
   @Override
-  protected void doConfigure(Matrix X, Matrix y) {
+  protected void doConfigure(Matrix X, Matrix y) throws Exception {
     int numFeatures = X.numColumns();
     int numTargets = y.numColumns();
 
@@ -150,6 +150,7 @@ public class CCAFilter
     // Center input
     X = m_centerX.configureAndTransform(X);
     y = m_centerY.configureAndTransform(y);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     // Regularization matrices
     Matrix lambdaIX = MatrixFactory.eye(numFeatures).mul(m_lambdaX);
@@ -166,16 +167,18 @@ public class CCAFilter
 
     // Calculate omega for SVD
     Matrix omega = CxxInvSqrt.mul(Cxy).mul(CyyInvSqrt);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     Matrix U = omega.svdU().normalized(0); // Left singular vectors
     Matrix V = omega.svdV().normalized(0); // Right singular vectors
 
     Matrix C = U.getSubMatrix(0, U.numRows(), 0, m_kcca);
     Matrix D = V.getSubMatrix(0, V.numRows(), 0, m_kcca);
-
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     m_ProjX = CxxInvSqrt.mul(C);
     m_ProjY = CyyInvSqrt.mul(D);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
   }
 
 
@@ -203,8 +206,9 @@ public class CCAFilter
    * @return the transformed data
    */
   @Override
-  protected Matrix doTransform(Matrix predictors) {
+  protected Matrix doTransform(Matrix predictors) throws Exception {
     predictors = m_centerX.transform(predictors);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
     return predictors.mul(m_ProjX);
   }
 
@@ -220,8 +224,9 @@ public class CCAFilter
    * @return the transformed data
    */
   @Override
-  protected Matrix doTransformResponse(Matrix response) {
+  protected Matrix doTransformResponse(Matrix response) throws Exception{
     response = m_centerY.transform(response);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
     return response.mul(m_ProjY);
   }
 

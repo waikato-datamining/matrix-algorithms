@@ -15,7 +15,7 @@
 
 /*
  * Standardize.java
- * Copyright (C) 2018 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2018-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms;
@@ -67,7 +67,7 @@ public class Standardize
   }
 
   @Override
-  protected Matrix doTransform(Matrix data) {
+  protected Matrix doTransform(Matrix data) throws Exception {
     Matrix	result;
     int		i;
     int		j;
@@ -76,6 +76,7 @@ public class Standardize
     for (j = 0; j < result.numColumns(); j++) {
       if (m_Stopped)
 	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       for (i = 0; i < result.numRows(); i++) {
         result.set(i, j, Utils.normalise(result.get(i, j), m_Means[j], m_StdDevs[j]));
@@ -86,7 +87,7 @@ public class Standardize
   }
 
   @Override
-  protected Matrix doInverseTransform(Matrix data) {
+  protected Matrix doInverseTransform(Matrix data) throws Exception {
     Matrix	result;
     int		i;
     int		j;
@@ -95,6 +96,7 @@ public class Standardize
     for (j = 0; j < result.numColumns(); j++) {
       if (m_Stopped)
 	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       for (i = 0; i < result.numRows(); i++) {
         result.set(i, j, Utils.unnormalise(result.get(i, j), m_Means[j], m_StdDevs[j]));

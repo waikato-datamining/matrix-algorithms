@@ -5,6 +5,7 @@ import com.github.waikatodatamining.matrix.core.matrix.Matrix;
 import com.github.waikatodatamining.matrix.core.matrix.MatrixFactory;
 import com.github.waikatodatamining.matrix.test.misc.Tags;
 import com.github.waikatodatamining.matrix.test.misc.TestRegression;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Testcase for the GLSW algorithm.
@@ -15,8 +16,13 @@ public class GLSWTest<T extends GLSW> extends MatrixAlgorithmTest<T> {
 
   protected void addGlswRegressions(GLSW subject, Matrix x) {
     // Add regressions
-    addRegression(Tags.TRANSFORM, subject.transform(x));
-    addRegression(Tags.PROJECTION, subject.getProjectionMatrix());
+    try {
+      addRegression(Tags.TRANSFORM, subject.transform(x));
+      addRegression(Tags.PROJECTION, subject.getProjectionMatrix());
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
   }
 
   @TestRegression

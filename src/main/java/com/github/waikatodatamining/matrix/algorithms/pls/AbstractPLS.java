@@ -15,7 +15,7 @@
 
 /*
  * AbstractPLS.java
- * Copyright (C) 2018 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2018-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms.pls;
@@ -58,7 +58,7 @@ public abstract class AbstractPLS
   }
 
   @Override
-  protected void doConfigure(Matrix X, Matrix y) {
+  protected void doConfigure(Matrix X, Matrix y) throws Exception {
     switch (m_PreprocessingType) {
       case CENTER:
         m_TransPredictors = new Center();
@@ -92,10 +92,10 @@ public abstract class AbstractPLS
    * @param X   The normalised feature configuration matrix.
    * @param y   The normalised target configuration matrix.
    */
-  protected abstract void doPLSConfigure(Matrix X, Matrix y);
+  protected abstract void doPLSConfigure(Matrix X, Matrix y) throws Exception;
 
   @Override
-  protected Matrix doTransform(Matrix X) {
+  protected Matrix doTransform(Matrix X) throws Exception {
     if (m_TransPredictors != null)
       X = m_TransPredictors.transform(X);
 
@@ -110,7 +110,7 @@ public abstract class AbstractPLS
    * @param X   The normalised matrix to apply the algorithm to.
    * @return    The normalised matrix resulting from the transformation.
    */
-  protected abstract Matrix doPLSTransform(Matrix X);
+  protected abstract Matrix doPLSTransform(Matrix X) throws Exception;
 
   /**
    * Performs predictions on the data.
@@ -119,7 +119,7 @@ public abstract class AbstractPLS
    * @return the transformed data and the predictions
    */
   @Override
-  protected Matrix doPredict(Matrix predictors) {
+  protected Matrix doPredict(Matrix predictors) throws Exception {
     Matrix	result;
 
     if (m_TransPredictors != null)
@@ -140,7 +140,7 @@ public abstract class AbstractPLS
    * @param X   The normalised feature matrix to predict against.
    * @return    The normalised predictions.
    */
-  protected abstract Matrix doPLSPredict(Matrix X);
+  protected abstract Matrix doPLSPredict(Matrix X) throws Exception;
 
   /**
    * Sets the type of preprocessing to perform.

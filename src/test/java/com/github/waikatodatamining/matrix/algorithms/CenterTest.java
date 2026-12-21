@@ -15,7 +15,14 @@ public class CenterTest extends MatrixAlgorithmTest<Center> {
   public void meanIsZero() {
     configure(m_subject, m_inputData);
     Matrix X = m_inputData[0];
-    Matrix transform = m_subject.transform(X);
+    Matrix transform = null;
+    try {
+      transform = m_subject.transform(X);
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
+
     double actual = transform.mean();
     double expected = 0.0;
     Assertions.assertEquals(expected, actual, 1e-7);

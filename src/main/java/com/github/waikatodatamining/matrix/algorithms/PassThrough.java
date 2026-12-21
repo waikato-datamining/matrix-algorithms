@@ -15,7 +15,7 @@
 
 /*
  * PassThrough.java
- * Copyright (C) 2018 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2018-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms;
@@ -34,12 +34,12 @@ public class PassThrough
   private static final long serialVersionUID = 8662408709654176200L;
 
   @Override
-  protected Matrix doTransform(Matrix data) {
+  protected Matrix doTransform(Matrix data) throws Exception {
     return data;
   }
 
   @Override
-  protected Matrix doInverseTransform(Matrix matrix) {
+  protected Matrix doInverseTransform(Matrix matrix) throws Exception {
     return matrix;
   }
 

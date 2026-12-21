@@ -15,7 +15,7 @@
 
 /*
  * Center.java
- * Copyright (C) 2019 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms;
@@ -55,7 +55,7 @@ public class Center
   }
 
   @Override
-  protected Matrix doTransform(Matrix X) {
+  protected Matrix doTransform(Matrix X) throws Exception {
     Matrix	result;
     int		i;
     int		j;
@@ -64,6 +64,7 @@ public class Center
     for (j = 0; j < result.numColumns(); j++) {
       if (m_Stopped)
 	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       if (m_Means[j] != 0) {
         for (i = 0; i < result.numRows(); i++) {
@@ -76,13 +77,16 @@ public class Center
   }
 
   @Override
-  public Matrix doInverseTransform(Matrix data) {
+  public Matrix doInverseTransform(Matrix data) throws Exception {
     Matrix result;
     int i;
     int j;
 
     result = data.copy();
     for (j = 0; j < result.numColumns(); j++) {
+      if (m_Stopped)
+	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
       if (m_Means[j] != 0) {
         for (i = 0; i < result.numRows(); i++) {
           result.set(i, j, Utils.unnormalise(result.get(i, j) , m_Means[j], 0));

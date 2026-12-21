@@ -15,7 +15,7 @@
 
 /*
  * PLS1.java
- * Copyright (C) 2018-2024 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2018-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms.pls;
@@ -125,7 +125,7 @@ public class PLS1
    * @param predictors the input data
    * @param response   the dependent variable(s)
    */
-  protected void doPLSConfigure(Matrix predictors, Matrix response) {
+  protected void doPLSConfigure(Matrix predictors, Matrix response) throws Exception {
     Matrix 	Xk, y;
     Matrix 	W, wk;
     Matrix 	T, tk;
@@ -147,6 +147,7 @@ public class PLS1
     for (k = 0; k < getNumComponents(); k++) {
       if (m_Stopped)
 	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       // 1. step: wj
       wk = calculateWeights(Xk, y);
@@ -199,7 +200,7 @@ public class PLS1
    * @return the transformed data and the predictions
    */
   @Override
-  protected Matrix doPLSTransform(Matrix predictors) {
+  protected Matrix doPLSTransform(Matrix predictors) throws Exception {
     Matrix 	result;
     Matrix 	T, t;
     Matrix 	x, X;
@@ -216,6 +217,7 @@ public class PLS1
       for (j = 0; j < getNumComponents(); j++) {
 	if (m_Stopped)
 	  throw new StoppedException();
+	if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
 	X.setColumn(j, x);
 	// 1. step: tj = xj * wj
@@ -247,7 +249,7 @@ public class PLS1
    * @return the transformed data and the predictions
    */
   @Override
-  protected Matrix doPLSPredict(Matrix predictors) {
+  protected Matrix doPLSPredict(Matrix predictors) throws Exception {
     Matrix 	result;
     Matrix 	T, t;
     Matrix 	x, X;
@@ -264,6 +266,7 @@ public class PLS1
       for (j = 0; j < getNumComponents(); j++) {
 	if (m_Stopped)
 	  throw new StoppedException();
+	if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
 	X.setColumn(j, x);
 	// 1. step: tj = xj * wj

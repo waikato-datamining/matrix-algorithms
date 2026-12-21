@@ -15,7 +15,7 @@
 
 /*
  * PredictingSupervisedMatrixAlgorithm.java
- * Copyright (C) 2019 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.core.algorithm;
@@ -39,7 +39,7 @@ public abstract class PredictingSupervisedMatrixAlgorithm
    * @param y   The target matrix to configure on.
    * @return    The predictions.
    */
-  public final Matrix configureAndPredict(Matrix X, Matrix y) {
+  public final Matrix configureAndPredict(Matrix X, Matrix y) throws Exception {
     // Configure on first pair of matrices seen if not done explicitly
     if (!isConfigured())
       configure(X, y);
@@ -53,7 +53,7 @@ public abstract class PredictingSupervisedMatrixAlgorithm
    * @param X   The feature matrix to predict against.
    * @return    The predictions.
    */
-  public final Matrix predict(Matrix X) {
+  public final Matrix predict(Matrix X) throws Exception {
     if (X == null)
       throw new NullPointerException("Can't predict against null feature matrix");
 
@@ -70,6 +70,6 @@ public abstract class PredictingSupervisedMatrixAlgorithm
    * @param X   The feature matrix to predict against.
    * @return    The predictions.
    */
-  protected abstract Matrix doPredict(Matrix X);
+  protected abstract Matrix doPredict(Matrix X) throws Exception;
 
 }

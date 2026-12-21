@@ -353,7 +353,7 @@ public class FastICA
    * @param X the original data to transform
    * @return the transformed data
    */
-  protected Matrix doTransform(Matrix X) {
+  protected Matrix doTransform(Matrix X) throws Exception {
     X = X.t();
 
     int n = X.numRows();
@@ -392,9 +392,11 @@ public class FastICA
     else {
       X1 = X;
     }
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     // Randomly initialize weights from normal dist
     Matrix Winit = randn(m_numComponents, m_numComponents, 1);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     // Use deflation algorithm
     if (Algorithm.DEFLATION.equals(m_algorithm)) {
@@ -403,6 +405,7 @@ public class FastICA
     else if (Algorithm.PARALLEL.equals(m_algorithm)) {
       unmixing = parallel(X1, Winit);
     }
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     // Compute sources and components
     if (m_whiten) {
@@ -413,13 +416,15 @@ public class FastICA
       m_Sources = unmixing.mul(X).t();
       m_Components = unmixing;
     }
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     m_Mixing = m_Components.inverse();
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     return m_Sources;
   }
 
-  public Matrix reconstruct() {
+  public Matrix reconstruct() throws Exception {
     if (m_Sources != null) {
       return m_center.inverseTransform(m_Sources.mul(m_Mixing.t()).t()).t();
     }

@@ -15,7 +15,7 @@
 
 /*
  * AbstractSingleResponsePLS.java
- * Copyright (C) 2018 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2018-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms.pls;
@@ -34,7 +34,7 @@ public abstract class AbstractSingleResponsePLS
   private static final long serialVersionUID = -8160023117935320371L;
 
   @Override
-  protected void doConfigure(Matrix X, Matrix y) {
+  protected void doConfigure(Matrix X, Matrix y) throws Exception {
     if (y.numColumns() != 1)
       throw new MatrixAlgorithmsException("Algorithm requires exactly one response variable, found: " + y.numColumns());
 

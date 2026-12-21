@@ -15,7 +15,7 @@
 
 /*
  * MatrixAlgorithm.java
- * Copyright (C) 2019-2024 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.core.algorithm;
@@ -43,7 +43,7 @@ public abstract class MatrixAlgorithm
    * @param X   The matrix to apply the algorithm to.
    * @return    The matrix resulting from the transformation.
    */
-  public Matrix transform(Matrix X) {
+  public Matrix transform(Matrix X) throws Exception {
     if (X == null)
       throw new NullPointerException("Can't transform null matrix");
 
@@ -57,7 +57,7 @@ public abstract class MatrixAlgorithm
    * @param X   The matrix to apply the algorithm to.
    * @return    The matrix resulting from the transformation.
    */
-  protected abstract Matrix doTransform(Matrix X);
+  protected abstract Matrix doTransform(Matrix X) throws Exception ;
 
   /**
    * Performs the inverse of the transformation that this algorithm
@@ -66,7 +66,7 @@ public abstract class MatrixAlgorithm
    * @param X   The matrix to inverse-apply the algorithm to.
    * @return    The matrix resulting from the inverse-transformation.
    */
-  public Matrix inverseTransform(Matrix X) throws InverseTransformException {
+  public Matrix inverseTransform(Matrix X) throws Exception {
     if (X == null)
       throw new NullPointerException("Can't inverse-transform null matrix");
 
@@ -80,7 +80,7 @@ public abstract class MatrixAlgorithm
    * @param X   The matrix to inverse-apply the algorithm to.
    * @return    The matrix resulting from the inverse-transformation.
    */
-  protected Matrix doInverseTransform(Matrix X) throws InverseTransformException {
+  protected Matrix doInverseTransform(Matrix X) throws Exception {
     throw new UninvertibleAlgorithmException(getClass());
   }
 

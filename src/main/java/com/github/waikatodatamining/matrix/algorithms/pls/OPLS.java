@@ -15,7 +15,7 @@
 
 /*
  * PLS1.java
- * Copyright (C) 2018 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2018-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms.pls;
@@ -135,7 +135,7 @@ public class OPLS
    * @param predictors the input data
    * @param response   the dependent variable(s)
    */
-  protected void doPLSConfigure(Matrix predictors, Matrix response) {
+  protected void doPLSConfigure(Matrix predictors, Matrix response) throws Exception {
     Matrix X, Xtrans, y;
     Matrix w, wOrth;
     Matrix t, tOrth;
@@ -152,10 +152,10 @@ public class OPLS
 
     w = Xtrans.mul(y).mul(invL2Squared(y)).normalized();
 
-
     for (int currentComponent = 0; currentComponent < getNumComponents(); currentComponent++) {
       if (m_Stopped)
 	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       // Calculate scores vector
       t = X.mul(w).mul(invL2Squared(w));
@@ -224,7 +224,7 @@ public class OPLS
    * @return the transformed data and the predictions
    */
   @Override
-  protected Matrix doPLSPredict(Matrix predictors) {
+  protected Matrix doPLSPredict(Matrix predictors) throws Exception {
     Matrix Xtransformed = doPLSTransform(predictors);
     return m_BasePLS.predict(Xtransformed);
   }

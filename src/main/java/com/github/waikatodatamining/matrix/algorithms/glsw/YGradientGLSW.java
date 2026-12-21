@@ -28,7 +28,7 @@ public class YGradientGLSW extends GLSW {
   private static final long serialVersionUID = 4080767826836437539L;
 
   @Override
-  protected Matrix getCovarianceMatrix(Matrix X, Matrix y) {
+  protected Matrix getCovarianceMatrix(Matrix X, Matrix y) throws Exception {
     double[] yVals = y.toRawCopy1D();
     int[] sortedIncreasingRowIndices = IntStream
       .range(0, yVals.length)
@@ -45,11 +45,15 @@ public class YGradientGLSW extends GLSW {
     SavitzkyGolayFilter savGolay = new SavitzkyGolayFilter();
 
     // Apply 5-Point first derivative Savitzky–Golay filter
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
     Matrix Xsmoothed = savGolay.transform(Xsorted);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
     Matrix ysmoothed = savGolay.transform(ysorted);
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     double ysmoothedMean = ysmoothed.mean(-1).asDouble();
     double syd = ysmoothed.sub(ysmoothedMean).powElementwise(2).sum(-1).div(ysmoothed.numRows() - 1).sqrt().asDouble();
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     // Reweighting matrix
     Matrix W = MatrixFactory.zeros(y.numRows(), y.numRows());
@@ -57,6 +61,7 @@ public class YGradientGLSW extends GLSW {
       double ydi = ysmoothed.get(i, 0);
       W.set(i, i, Math.pow(2, -1 * ydi / syd));
     }
+    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
     // Covariance Matrix
     return Xsmoothed.t().mul(W.mul(W)).mul(Xsmoothed);
@@ -87,12 +92,13 @@ public class YGradientGLSW extends GLSW {
     protected static final double[] m_Coef = {2.0 / 10.0, 1.0 / 10.0, 0.0, -1.0 / 10.0, -2.0 / 10.0};
 
     @Override
-    protected Matrix doTransform(Matrix data) {
+    protected Matrix doTransform(Matrix data) throws Exception {
       Matrix matExtended = extendMatrix(data);
       Matrix result = MatrixFactory.zerosLike(matExtended);
 
       // Smooth all rows
       for (int i = 2; i < matExtended.numRows() - 2; i++) {
+	if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
         Matrix rowSmoothed = smoothRow(i, matExtended);
         result.setRow(i, rowSmoothed);
       }

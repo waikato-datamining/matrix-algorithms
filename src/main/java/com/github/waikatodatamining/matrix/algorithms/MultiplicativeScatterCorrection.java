@@ -15,7 +15,7 @@
 
 /*
  * MultiplicativeScatterCorrection.java
- * Copyright (C) 2019 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms;
@@ -69,7 +69,7 @@ public class MultiplicativeScatterCorrection
   }
 
   @Override
-  public void doConfigure(Matrix data) {
+  public void doConfigure(Matrix data) throws Exception {
     Matrix waveNumbers = data.getColumn(0);
     Matrix amplitudes = data.getSubMatrix(0, data.numRows(), 1, data.numColumns());
 
@@ -77,7 +77,7 @@ public class MultiplicativeScatterCorrection
   }
 
   @Override
-  protected Matrix doTransform(Matrix data) {
+  protected Matrix doTransform(Matrix data) throws Exception {
     return m_Correction.correct(m_Average, data);
   }
 
@@ -93,7 +93,7 @@ public class MultiplicativeScatterCorrection
 
     protected MatrixAlgorithm m_PreFilter;
 
-    public abstract Matrix correct(Matrix average, Matrix data);
+    public abstract Matrix correct(Matrix average, Matrix data) throws Exception;
   }
 
   /**
@@ -108,7 +108,7 @@ public class MultiplicativeScatterCorrection
     }
 
     @Override
-    public Matrix correct(Matrix average, Matrix data) {
+    public Matrix correct(Matrix average, Matrix data) throws Exception {
       Matrix result = data.copy();
 
       Matrix filtered;
@@ -118,6 +118,7 @@ public class MultiplicativeScatterCorrection
         filtered = data;
 
       for (double[] range : m_Ranges) {
+	if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
         ArrayList<Double> x = new ArrayList<>();
 	ArrayList<Double> y = new ArrayList<>();
 	ArrayList<Double> wave = new ArrayList<>();

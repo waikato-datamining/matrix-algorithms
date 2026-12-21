@@ -15,7 +15,7 @@
 
 /*
  * OSC.java
- * Copyright (C) 2020 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2020-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms;
@@ -59,7 +59,7 @@ public class OSC
   }
 
   @Override
-  protected void doConfigure(Matrix X, Matrix y) {
+  protected void doConfigure(Matrix X, Matrix y) throws Exception {
     // Initialise the weights and loading matrices
     m_W = MatrixFactory.zeros(X.numColumns(), m_NumComponents);
     m_P = MatrixFactory.zeros(m_NumComponents, X.numColumns());
@@ -70,6 +70,7 @@ public class OSC
     for (int oscComponent = 0; oscComponent < m_NumComponents; oscComponent++) {
       if (m_Stopped)
 	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       // (2) Start by calculating the first principal component of X, with the score vector, t
       Matrix t = firstPrincipalComponent(X);
@@ -174,9 +175,11 @@ public class OSC
   }
 
   @Override
-  protected Matrix doTransform(Matrix X) {
+  protected Matrix doTransform(Matrix X) throws Exception {
     // Remove the orthogonal components
     for (int oscComponent = 0; oscComponent < m_NumComponents; oscComponent++) {
+      if (m_Stopped) throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
       // Get the weight and loading for this component
       Matrix w = m_W.getColumn(oscComponent);
       Matrix p = m_P.getRow(oscComponent);

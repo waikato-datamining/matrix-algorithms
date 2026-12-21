@@ -15,7 +15,7 @@
 
 /*
  * RowNorm.java
- * Copyright (C) 2019 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms;
@@ -37,7 +37,7 @@ public class RowNorm
   private static final long serialVersionUID = -4619086306634317821L;
 
   @Override
-  protected Matrix doTransform(Matrix data) {
+  protected Matrix doTransform(Matrix data) throws Exception {
     // Calculate the mean and standard deviation for each row
     double[] means = new double[data.numRows()];
     double[] stdDevs = new double[data.numRows()];
@@ -59,6 +59,8 @@ public class RowNorm
     for (int rowIndex = 0; rowIndex < result.numRows(); rowIndex++) {
       if (m_Stopped)
 	throw new StoppedException();
+
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       // Get the mean and standard deviation for this row
       double mean = means[rowIndex];

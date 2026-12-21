@@ -15,7 +15,7 @@
 
 /*
  * SavitzkyGolay.java
- * Copyright (C) 2019 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.algorithms;
@@ -96,7 +96,7 @@ public class SavitzkyGolay
   }
 
   @Override
-  public void doConfigure(Matrix data) {
+  public void doConfigure(Matrix data) throws Exception {
     if (m_Coefficients == null)
       m_Coefficients = MatrixFactory.fromRaw(new double[][] { determineCoefficients(m_NumPointsLeft,
 	                                                                            m_NumPointsRight,
@@ -105,7 +105,7 @@ public class SavitzkyGolay
   }
 
   @Override
-  protected Matrix doTransform(Matrix data) {
+  protected Matrix doTransform(Matrix data) throws Exception {
     ArrayList<Matrix> smoothedColumns = new ArrayList<>();
 
     int windowWidth = m_Coefficients.numColumns();
@@ -113,6 +113,7 @@ public class SavitzkyGolay
     for (int i = 0; i < numOutputColumns; i++) {
       if (m_Stopped)
 	throw new StoppedException();
+      if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
 
       Matrix column = data.getSubMatrix(0, data.numRows(), i, i + windowWidth);
       column = column.scaleByRowVector(m_Coefficients.transpose());

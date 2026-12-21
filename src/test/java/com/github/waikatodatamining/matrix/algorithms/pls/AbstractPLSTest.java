@@ -55,15 +55,25 @@ public abstract class AbstractPLSTest<T extends AbstractPLS> extends MatrixAlgor
 
   /** Add transformation to the regression group */
   protected void addTransformation(AbstractPLS algorithm, Matrix x, String subTag) {
-    addRegression(mergeIfNotEmpty(subTag, Tags.TRANSFORM), algorithm.transform(x));
+    try {
+      addRegression(mergeIfNotEmpty(subTag, Tags.TRANSFORM), algorithm.transform(x));
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
   }
 
   /** Add predictions to the regression group */
   protected void addPredictions(AbstractPLS algorithm, Matrix x, String subTag)  {
     // Add predictions
     if (algorithm.canPredict()) {
-      Matrix preds = algorithm.predict(x);
-      addRegression(mergeIfNotEmpty(subTag, Tags.PREDICTIONS), preds);
+      try {
+	Matrix preds = algorithm.predict(x);
+	addRegression(mergeIfNotEmpty(subTag, Tags.PREDICTIONS), preds);
+      }
+      catch (Exception e) {
+	Assertions.fail(e);
+      }
     }
   }
 

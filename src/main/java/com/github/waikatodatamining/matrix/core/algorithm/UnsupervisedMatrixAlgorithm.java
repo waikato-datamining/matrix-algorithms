@@ -15,7 +15,7 @@
 
 /*
  * UnsupervisedMatrixAlgorithm.java
- * Copyright (C) 2019 University of Waikato, Hamilton, NZ
+ * Copyright (C) 2019-2026 University of Waikato, Hamilton, NZ
  */
 
 package com.github.waikatodatamining.matrix.core.algorithm;
@@ -38,7 +38,7 @@ public abstract class UnsupervisedMatrixAlgorithm
    * @param X   The matrix to configure on and apply the algorithm to.
    * @return    The matrix resulting from the transformation.
    */
-  public final Matrix configureAndTransform(Matrix X) {
+  public final Matrix configureAndTransform(Matrix X) throws Exception {
     // Configure on first matrix seen if not done explicitly
     if (!isConfigured())
       configure(X);
@@ -51,7 +51,7 @@ public abstract class UnsupervisedMatrixAlgorithm
    *
    * @param X   The configuration matrix.
    */
-  public final void configure(Matrix X) {
+  public final void configure(Matrix X) throws Exception {
     // Check that a configuration matrix was given
     if (X == null)
       throw new NullPointerException("Cannot configure on null matrix");
@@ -69,6 +69,6 @@ public abstract class UnsupervisedMatrixAlgorithm
    *
    * @param X   The configuration matrix.
    */
-  protected abstract void doConfigure(Matrix X);
+  protected abstract void doConfigure(Matrix X) throws Exception;
 
 }

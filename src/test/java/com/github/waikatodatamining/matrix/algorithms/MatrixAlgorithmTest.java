@@ -27,13 +27,26 @@ public abstract class MatrixAlgorithmTest<T extends MatrixAlgorithm>
     if (m_subject.isNonInvertible())
       return;
 
-    Matrix input = m_inputData[0];
-    Matrix transform = m_subject.transform(input);
-    Matrix inverseTransform = m_subject.inverseTransform(transform);
+    Matrix input = null;
+    Matrix transform = null;
+    Matrix inverseTransform = null;
+    try {
+      input = m_inputData[0];
+      transform = m_subject.transform(input);
+      inverseTransform = m_subject.inverseTransform(transform);
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
 
     // Check if input == invTransform(transform(input))
-    boolean isEqual = input.sub(inverseTransform).abs().all(v -> v < 1e-7);
-    Assertions.assertTrue(isEqual);
+    try {
+      boolean isEqual = input.sub(inverseTransform).abs().all(v -> v < 1e-7);
+      Assertions.assertTrue(isEqual);
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
   }
 
   @Override
@@ -42,12 +55,23 @@ public abstract class MatrixAlgorithmTest<T extends MatrixAlgorithm>
 
     configure(subject, inputData);
 
-    Matrix transform = subject.transform(X);
-    addRegression(Tags.TRANSFORM, transform);
+    Matrix transform = null;
+    try {
+      transform = subject.transform(X);
+      addRegression(Tags.TRANSFORM, transform);
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
 
     if (!subject.isNonInvertible()) {
-      Matrix inverseTransform = subject.inverseTransform(transform);
-      addRegression(Tags.INVERSE_TRANSFORM, inverseTransform);
+      try {
+	Matrix inverseTransform = subject.inverseTransform(transform);
+	addRegression(Tags.INVERSE_TRANSFORM, inverseTransform);
+      }
+      catch (Exception e) {
+	Assertions.fail(e);
+      }
     }
   }
 
@@ -72,9 +96,14 @@ public abstract class MatrixAlgorithmTest<T extends MatrixAlgorithm>
     Matrix y = inputData[1];
 
     // Perform configuration for the type of algorithm
-    if (subject instanceof SupervisedMatrixAlgorithm)
-      ((SupervisedMatrixAlgorithm) subject).configure(X, y);
-    else if (subject instanceof UnsupervisedMatrixAlgorithm)
-      ((UnsupervisedMatrixAlgorithm) subject).configure(X);
+    try {
+      if (subject instanceof SupervisedMatrixAlgorithm)
+	((SupervisedMatrixAlgorithm) subject).configure(X, y);
+      else if (subject instanceof UnsupervisedMatrixAlgorithm)
+	((UnsupervisedMatrixAlgorithm) subject).configure(X);
+    }
+    catch (Exception e) {
+      Assertions.fail(e);
+    }
   }
 }
