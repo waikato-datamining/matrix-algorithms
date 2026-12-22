@@ -7,8 +7,8 @@ import com.github.waikatodatamining.matrix.core.matrix.MatrixFactory;
 /**
  * Partial robust M-regression as described in
  * <a href="https://www.sciencedirect.com/science/article/abs/pii/S0169743905000638">Partial robust M-regression</a>
- * <p>
- * <p>
+ * <br>
+ * <br>
  * Parameters:
  * - c: Tuning constant for Fair weight function. Higher values result in a
  * flatter function. c=Infinity is equal to SIMPLS result.
@@ -201,7 +201,7 @@ public class PRM
 
   /**
    * Fair function implementation.
-   * <p>
+   * <br>
    * f(z,c) = 1/(1+|z/c|)^2
    *
    * @param z First parameter
@@ -402,7 +402,7 @@ public class PRM
   /**
    * Geometric median according to
    * <a href="https://en.wikipedia.org/wiki/Geometric_median">Geometric Median</a>
-   * <p>
+   * <br>
    * Weiszfeld's algorithm.
    *
    * @param X Points

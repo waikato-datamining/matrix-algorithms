@@ -4,7 +4,7 @@ import com.github.waikatodatamining.matrix.core.matrix.Matrix;
 
 /**
  * Linear Kernel.
- * <p>
+ * <br>
  * K(x_i,y_j)=x_i^T*y_j
  * or also
  * K(X, Y)=X*Y^T

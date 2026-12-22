@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 /**
  * Class representing an abstract regression test regarding a single reference
  * file.
- * <p>
+ * <br>
  *
  * @param <T> Object type that is checked for regression
  * @author Steven Lang

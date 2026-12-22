@@ -5,11 +5,11 @@ import com.github.waikatodatamining.matrix.core.matrix.MatrixFactory;
 
 /**
  * Variance constrained partial least squares
- * <p>
+ * <br>
  * See also:
  * <a href="http://or.nsfc.gov.cn/bitstream/00001903-5/485833/1/1000013952154.pdf">Variance
  * constrained partial least squares</a>
- * <p>
+ * <br>
  * Parameters:
  * - lambda: (No description given in paper)
  *

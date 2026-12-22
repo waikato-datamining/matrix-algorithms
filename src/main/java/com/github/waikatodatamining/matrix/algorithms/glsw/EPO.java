@@ -5,10 +5,10 @@ import com.github.waikatodatamining.matrix.core.matrix.MatrixFactory;
 
 /**
  * External Parameter Orthogonalization (EPO)
- * <p>
+ * <br>
  * EPO is based on GLSW with the change, that the D matrix is the identity
  * matrix and only a certain number of eigenvectors are kept after applying SVD.
- * <p>
+ * <br>
  * See also: <a href="http://wiki.eigenvector.com/index.php?title=Advanced_Preprocessing:_Multivariate_Filtering#External_Parameter_Orthogonalization_.28EPO.29">External Parameter Orthogonalization (EPO)</a>
  *
  * Parameters

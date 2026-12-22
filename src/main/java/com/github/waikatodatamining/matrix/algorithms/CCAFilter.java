@@ -7,9 +7,9 @@ import com.github.waikatodatamining.matrix.core.exceptions.MatrixAlgorithmsExcep
 
 /**
  * Canonical Correlation Analysis Filter.
- * <p>
+ * <br>
  * http://www.cs.columbia.edu/~stratos/research/pca_cca.pdf
- * <p>
+ * <br>
  * Parameters:
  * - lambdaX: Ridge regularization parameter for X
  * - lambdaY: Ridge regularization parameter for Y

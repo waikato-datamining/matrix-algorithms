@@ -1151,7 +1151,7 @@ public class Matrix implements Serializable {
 
   /**
    * Get the mean over all datapoints.
-   * <p>
+   * <br>
    * Equivalent to Matrix.mean(-1)
    *
    * @return Mean value of the matrix

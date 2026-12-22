@@ -14,12 +14,12 @@ import static com.github.waikatodatamining.matrix.core.matrix.MatrixFactory.*;
 
 /**
  * Fast Independent Component Analysis.
- * <p>
+ * <br>
  * Implementation oriented at <a href="https://github.com/scikit-learn/scikit-learn/blob/f0ab589f/sklearn/decomposition/fastica_.py#L381">Scikit-Learn</a>" which is based on
  * A. Hyvarinen and E. Oja, Independent Component Analysis:
  * Algorithms and Applications, Neural Networks, 13(4-5), 2000,
  * pp. 411-430
- * <p>
+ * <br>
  * Parameters:
  * - numComponents: Number of output signals
  * - whiten: Flag for whitening the input signal

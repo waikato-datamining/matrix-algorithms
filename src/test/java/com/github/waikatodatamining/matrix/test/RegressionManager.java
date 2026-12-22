@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * Group of regressions. Contains all parameters/outputs/model-matrices that
  * need to be checked for the regression tests of a single model configuration.
- * <p>
+ * <br>
  * Each object that should be checked has to be added via one of the #add
  * methods.
  *

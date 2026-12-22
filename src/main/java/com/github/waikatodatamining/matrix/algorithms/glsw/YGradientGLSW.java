@@ -11,13 +11,13 @@ import java.util.stream.IntStream;
 
 /**
  * Y-Gradient Generalized Least Squares Weighting.
- * <p>
+ * <br>
  * See also: <a href="http://wiki.eigenvector.com/index.php?title=Advanced_Preprocessing:_Multivariate_Filtering#GLS_Weighting_and_EPO">GLS Weighting</a>
- * * <p>
- * <p>
+ * <br>
+ * <br>
  * This implementation is similar to {@link GLSW} but is based on the Y block
  * instead of a second set of X samples.
- * <p>
+ * <br>
  * Parameters:
  * - alpha: Defines how strongly GLSW downweights interferences
  *

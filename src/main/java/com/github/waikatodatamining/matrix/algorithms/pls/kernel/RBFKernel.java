@@ -4,7 +4,7 @@ import com.github.waikatodatamining.matrix.core.matrix.Matrix;
 
 /**
  * Radial Basis Function Kernel.
- * <p>
+ * <br>
  * K(x,y) = exp(-1*||x - y||^2/(2*sigma^2))
  * or
  * K(x,y) = exp(-1*gamma*||x - y||^2), with gamma=2*sigma^2

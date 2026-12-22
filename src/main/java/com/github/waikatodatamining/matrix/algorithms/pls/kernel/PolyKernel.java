@@ -4,7 +4,7 @@ import com.github.waikatodatamining.matrix.core.matrix.Matrix;
 
 /**
  * Linear Kernel.
- * <p>
+ * <br>
  * K(x,y)=(gamma*x^T*y + coef_0)^d
  *
  * @author Steven Lang

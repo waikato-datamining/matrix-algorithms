@@ -9,7 +9,7 @@ import com.github.waikatodatamining.matrix.core.exceptions.MatrixAlgorithmsExcep
 /**
  * Generalized Least Squares Weighting (GLSW) as described in
  * <a href="http://wiki.eigenvector.com/index.php?title=Advanced_Preprocessing:_Multivariate_Filtering#GLS_Weighting_and_EPO">GLS Weighting</a>
- * <p>
+ * <br>
  * Parameter alpha controls the downweights interferences.
  *
  * Parameters:
