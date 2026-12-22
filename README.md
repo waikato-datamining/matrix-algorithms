@@ -34,7 +34,7 @@ Planned:
 * [mwPLS]()
 * [biPLS](https://www.academia.edu/14468430/Sequential_application_of_backward_interval_partial_least_squares_and_genetic_algorithms_for_the_selection_of_relevant_spectral_regions)
 * ...
-  
+
 ## Maven
 
 Add the following dependency to your `pom.xml`:
@@ -43,7 +43,7 @@ Add the following dependency to your `pom.xml`:
     <dependency>
       <groupId>nz.ac.waikato.cms.adams</groupId>
       <artifactId>matrix-algorithms</artifactId>
-      <version>0.1.0</version>
+      <version>0.1.1</version>
     </dependency>
 ```
 ## Examples
