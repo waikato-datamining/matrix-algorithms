@@ -1280,7 +1280,7 @@ public class Matrix implements Serializable {
   /**
    * Return list of indices that match the function.
    *
-   * @param function Double->Boolean function
+   * @param function Double-&gt;Boolean function
    * @return List of indices that match the function
    */
   public List<Tuple<Integer, Integer>> which(Function<Double, Boolean> function) {

@@ -190,7 +190,7 @@ public class KernelPLS
 
   /**
    * Centralize a kernel matrix in the kernel space via:
-   * K <- (I - 1/n * 1_n * 1_n^T) * K * (I - 1/n * 1_n * 1_n^T)
+   * K &lt;- (I - 1/n * 1_n * 1_n^T) * K * (I - 1/n * 1_n * 1_n^T)
    *
    * @param K Kernel matrix
    * @return Centralised kernel matrix

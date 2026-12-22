@@ -53,7 +53,7 @@ public class CCAFilter
   }
 
   /**
-   * Set target dimension. Must be > 0.
+   * Set target dimension. Must be &gt; 0.
    *
    * @param kcca Target dimension
    */

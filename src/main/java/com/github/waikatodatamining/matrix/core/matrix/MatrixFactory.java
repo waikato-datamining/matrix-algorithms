@@ -50,7 +50,7 @@ public class MatrixFactory {
   }
 
   /**
-   * Create an identity matrix, based on the given sizes. If rows > columns, the
+   * Create an identity matrix, based on the given sizes. If rows &gt; columns, the
    * lower rows that are out of bound will be zero. Same vice versa with
    * columns.
    *

@@ -321,7 +321,7 @@ public class Utils {
    * @param value 		the double value
    * @param afterDecimalPoint 	the number of digits permitted
    * 				after the decimal point; if -1 then all
-   * 				decimals are displayed; also if number > Long.MAX_VALUE
+   * 				decimals are displayed; also if number &gt; Long.MAX_VALUE
    * @return 			the double as a formatted string
    */
   public static String doubleToStringFixed(double value, int afterDecimalPoint) {

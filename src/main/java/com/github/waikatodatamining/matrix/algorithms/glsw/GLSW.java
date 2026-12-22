@@ -43,8 +43,8 @@ public class GLSW
 
   /**
    * Set the alpha parameter. Defines how strongly GLSW downweights
-   * interferences. Larger values (> 0.001) decreases the filtering effect.
-   * Smaller values (< 0.001) increase the filtering effect.
+   * interferences. Larger values (&gt; 0.001) decreases the filtering effect.
+   * Smaller values (&lt; 0.001) increase the filtering effect.
    *
    * @param alpha Alpha parameter
    */
