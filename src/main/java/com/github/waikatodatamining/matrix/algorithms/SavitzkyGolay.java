@@ -134,7 +134,6 @@ public class SavitzkyGolay
    * output.
    *
    * Copied from ADAMS.
-   * @author  fracpete (fracpete at waikato dot ac dot nz)
    *
    * @param numLeft	the number of points to the left
    * @param numRight	the number of points to the right
